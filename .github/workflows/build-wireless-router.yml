@@ -502,7 +502,7 @@ on:
       extra_packages:
         description: "额外软件包"
         required: false
-        default: "kmod-dm"
+        default: "kmod-dm luci-app-bafa"
       enable_pppoe:
         description: "是否配置PPPoE拨号信息?"
         required: true
@@ -640,6 +640,7 @@ jobs:
               -v "${{ github.workspace }}/custom:/home/build/immortalwrt/files/etc/config" \
               -v "${{ github.workspace }}/arch/arch.conf:/home/build/immortalwrt/files/etc/opkg/arch.conf" \
               -v "${{ github.workspace }}/shell:/home/build/immortalwrt/shell" \
+              -v "${{ github.workspace }}/custom-ipk/aarch64:/home/build/immortalwrt/extra-packages/custom" \
               -v "${{ github.workspace }}/mediatek-filogic/build24.sh:/home/build/immortalwrt/build.sh" \
               -e PROFILE=$profile \
               -e INCLUDE_DOCKER=$include_docker \

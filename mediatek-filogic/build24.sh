@@ -97,6 +97,21 @@ else
 fi
 
 
+# ======== 集成 custom-ipk 目录下的自定义 ipk ========
+# workflow 已将对应架构的 custom-ipk 子目录（aarch64）挂载到 extra-packages/custom
+CUSTOM_IPK_DIR="/home/build/immortalwrt/extra-packages/custom"
+if [ -d "$CUSTOM_IPK_DIR" ]; then
+    mkdir -p /home/build/immortalwrt/packages
+    for ipk in "$CUSTOM_IPK_DIR"/*.ipk; do
+        [ -e "$ipk" ] || continue
+        cp -f "$ipk" /home/build/immortalwrt/packages/
+        # ipk 文件名格式通常为 包名_版本_架构.ipk，取第一个下划线前部分作为包名
+        pkg_name=$(basename "$ipk" | cut -d'_' -f1)
+        echo "✅ 集成自定义 ipk: $pkg_name ($(basename "$ipk"))"
+        PACKAGES="$PACKAGES $pkg_name"
+    done
+fi
+
 # 构建镜像
 echo "$(date '+%Y-%m-%d %H:%M:%S') - Building image with the following packages:"
 echo "$PACKAGES"
